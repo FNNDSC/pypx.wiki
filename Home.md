@@ -3,13 +3,13 @@ Welcome to the pypx wiki!
 
 ### Release process notes
 
-## Publish to Pypi
+#### Publish to Pypi
 ```
 $> python setup.py sdist
 $> twine upload dist/pypx-0.3.tar.gz
 ```
 
-## Tag Github version
+#### Tag Github version
 ```
 $> git tag 0.3
 $> git push origin --tags
