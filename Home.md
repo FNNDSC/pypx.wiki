@@ -3,6 +3,11 @@ Welcome to the pypx wiki!
 
 ### Release process notes
 
+#### Check README.rst syntax
+```
+rstcheck README.rst
+```
+
 #### Publish to Pypi
 ```
 $> python setup.py sdist
