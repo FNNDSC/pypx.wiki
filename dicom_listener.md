@@ -73,5 +73,14 @@ A file should have been created in `/incoming/log/`.
 
 ### mac
 
+1- Install [pypx](https://github.com/FNNDSC/pypx#installation)
+
+2- Add a new service:
+In `/etc/services` add the lines:
+```
+dicom-listener    10402/tcp   # dicom listener
+dicom-listener    10402/udp   # dicom listener
+#                             Nicolas Rannou <nicolas@eunate.ch>
+```
 ## test it!
 
