@@ -127,5 +127,12 @@ Make sure to replace username `Nico` by your own username.
 </dict>
 </plist>
 ```
+
+4- Load daemon
+```
+launchctl load -w org.dicom.listener.plist
+#unload: launchctl unload org.dicom.listener.plist
+```
+
 ## test it!
 
