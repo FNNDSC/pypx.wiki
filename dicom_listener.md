@@ -155,7 +155,7 @@ Hit "ctl + c" to stop "nc localhost 10402".
 A file should have been created in `/incoming/log/`.
 
 ## test the full setup
-1- Upload data to Orthanc.
+1- Upload data to Orthanc. (default: http://localhost:8042)
 
 2- Browse data in Orthanc web server.
 
