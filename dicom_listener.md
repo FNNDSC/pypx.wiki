@@ -134,5 +134,36 @@ launchctl load -w org.dicom.listener.plist
 #unload: launchctl unload org.dicom.listener.plist
 ```
 
-## test it!
+5- Make sure directories used to store data exist
+```
+mkdir -p /tmp
+mkdir -p /incoming/log
+mkdir -p /incoming/data
+```
+
+6- Test listener
+```
+# connect to listening port
+# this command must hang.
+# if it returns, something is wrong
+# if so, run "/usr/local/bin/px-listen -e /usr/bin/storescp -t /tmp -l /incoming/log -d /incoming/data" for more information
+nc localhost 10402
+```
+
+Hit "ctl + c" to stop "nc localhost 10402".
+
+A file should have been created in `/incoming/log/`.
+
+## test the full setup
+1- Upload data to Orthanc.
+
+2- Browse data in Orthanc web server.
+
+3- Hit "send to remote modality'
+
+4- Select `chips`
+
+5- --- sending data ---
+
+6- Make sure data has arrived and is organized in `/incoming/data`
 
