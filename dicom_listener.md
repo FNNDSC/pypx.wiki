@@ -19,6 +19,8 @@ The following entry tells Orthanc to accept connection from "calling aet" (aet) 
 "chips" : [ "CHIPS", "localhost", 10402 ]
 ```
 
+If you are running Orthanc server in a dock, `localhost` will not work and should be replaced by `172.18.0.1`.
+
 ## DICOM Listener setup
 
 ### ubuntu
