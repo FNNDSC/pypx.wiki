@@ -1,12 +1,12 @@
 # Dicom listener
 - [Dicom listener](#dicom-listener)
-  * [Orthanc server](#orthanc-server)
+  * [Orthanc setup](#orthanc-setup)
   * [DICOM Listener setup](#dicom-listener-setup)
     + [ubuntu](#ubuntu)
     + [mac](#mac)
   * [test the full setup](#test-the-full-setup)
 
-## Orthanc server
+## Orthanc setup
 See details on the offical website: [http://www.orthanc-server.com/](http://www.orthanc-server.com/).
 
 ```diff
