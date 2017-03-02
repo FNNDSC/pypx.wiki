@@ -1,4 +1,10 @@
 # Dicom listener
+- [Dicom listener](#dicom-listener)
+  * [Orthanc server](#orthanc-server)
+  * [DICOM Listener setup](#dicom-listener-setup)
+    + [ubuntu](#ubuntu)
+    + [mac](#mac)
+  * [test the full setup](#test-the-full-setup)
 
 ## Orthanc server
 See details on the offical website: [http://www.orthanc-server.com/](http://www.orthanc-server.com/).
@@ -13,7 +19,7 @@ The following entry tells Orthanc to accept connection from "calling aet" (aet) 
 "chips" : [ "CHIPS", "localhost", 10402 ]
 ```
 
-## px-listener setup
+## DICOM Listener setup
 
 ### ubuntu
 
