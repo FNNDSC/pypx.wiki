@@ -4,7 +4,8 @@
 See details on the offical website: [http://www.orthanc-server.com/](http://www.orthanc-server.com/).
 
 ```diff
--Make sure to add a new entry in the "DicomModalities", in the cofiguration file before starting the server. See below.
+- Make sure to add a new entry in the "DicomModalities"
+- in the configuration file before starting the server. See below.
 ```
 
 The following entry tells Orthanc to accept connection from "calling aet" (aec) CHIPS, and if "CHIPS" requires data to be moved (`px-move`), the data will be pushed to `localhost:10402`.
