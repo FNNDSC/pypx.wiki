@@ -76,11 +76,56 @@ A file should have been created in `/incoming/log/`.
 1- Install [pypx](https://github.com/FNNDSC/pypx#installation)
 
 2- Add a new service:
+
 In `/etc/services` add the lines:
 ```
 dicom-listener    10402/tcp   # dicom listener
 dicom-listener    10402/udp   # dicom listener
 #                             Nicolas Rannou <nicolas@eunate.ch>
+```
+
+3- Configure daemon:
+
+Create `/Library/LaunchDaemons/org.dicom.listener.plist`.
+
+Make sure to replace username `Nico` by your own username.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>UserName</key>
+    <string>nico</string>
+    <key>Label</key>
+    <string>org.dicom.listener</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Library/Frameworks/Python.framework/Versions/3.5/bin/python3</string>
+        <string>/Library/Frameworks/Python.framework/Versions/3.5/bin/px-listen</string>
+    	<string>-t</string>
+    	<string>/tmp</string>
+    	<string>-l</string>
+    	<string>/incoming/log</string>
+    	<string>-d</string>
+    	<string>/incoming/data</string>
+    </array>
+    <key>inetdCompatibility</key>
+    <dict>
+        <key>Wait</key>
+        <false/>
+    </dict>
+    <key>Sockets</key>
+    <dict>
+        <key>Listeners</key>
+        <dict>
+            <key>SockServiceName</key>
+            <string>dicom-listener</string>
+            <key>SockType</key>
+            <string>stream</string>
+        </dict>
+    </dict>
+</dict>
+</plist>
 ```
 ## test it!
 
