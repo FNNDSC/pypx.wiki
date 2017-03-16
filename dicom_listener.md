@@ -1,25 +1,10 @@
 # Dicom listener
 - [Dicom listener](#dicom-listener)
-  * [Orthanc setup](#orthanc-setup)
   * [DICOM Listener setup](#dicom-listener-setup)
     + [ubuntu](#ubuntu)
     + [mac](#mac)
-  * [test the full setup](#test-the-full-setup)
-
-## Orthanc setup
-See details on the offical website: [http://www.orthanc-server.com/](http://www.orthanc-server.com/).
-
-```diff
-- Make sure to add a new entry in the "DicomModalities"
-- in the orthanc configuration file before starting the server. See below.
-```
-
-The following entry tells Orthanc to accept connection from "calling aet" (aet) CHIPS, and if "CHIPS" requires data to be moved (`px-move`), the data will be pushed to `localhost:10402`.
-```
-"chips" : [ "CHIPS", "localhost", 10402 ]
-```
-
-If you are running Orthanc server in a dock, `localhost` will not work and should be replaced by `172.18.0.1`.
+  * [Orthanc setup](#orthanc-setup)
+  * [Test the full setup](#test-the-full-setup)
 
 ## DICOM Listener setup
 
@@ -143,6 +128,9 @@ launchctl load -w org.dicom.listener.plist
 ```
 
 5- Make sure directories used to store data exist
+
+**WARNING**: The user listed in the `/etc/xinetd.d/dicomlistener` or `/Library/LaunchDaemons/org.dicom.listener.plist` file must have write access to the following directories:
+
 ```
 mkdir -p /tmp
 mkdir -p /incoming/log
@@ -162,7 +150,42 @@ Hit "ctl + c" to stop "nc localhost 10402".
 
 A file should have been created in `/incoming/log/`.
 
-## test the full setup
+If it hangs but no file was created, the user listed in the `/etc/xinetd.d/dicomlistener` or `/Library/LaunchDaemons/org.dicom.listener.plist` file probably doesn't have `write` access to the `/tmp/`, `/incoming/data/`, `/incoming/log/` directories.
+
+## Orthanc setup
+
+See details on the offical website: [http://www.orthanc-server.com/](http://www.orthanc-server.com/).
+
+```diff
+- Make sure to add a new entry in the "DicomModalities"
+- in the orthanc configuration file before starting the server. See below.
+```
+
+- Orthanc: host,  Dicom listener: host.
+- - **IP**: "localhost"
+- - **PORT**: 10402
+
+- Orthanc:  host, Dicom listener: dock
+- - **IP**: "localhost"
+- - **PORT**: 10402
+
+- Orthanc:  dock, Dicom listener: dock
+- - **IP**: <dock ip> ("172.18.0.1" or something similar)
+- - **PORT**: 10402
+
+- Orthanc:  dock, Dicom listener: host
+- - **IP**: <host ip> ("192.168.0.10" or something similar)
+- - **PORT**: 10402
+
+The following entry tells Orthanc to accept connection from "calling aet" (aet) CHIPS, and if "CHIPS" requires data to be moved (`px-move`), the data will be pushed to `IP:PORT`.
+
+If Orthanc and Dicom listener are running on a dock:
+```
+"chips" : [ "CHIPS", "172.18.0.1", 10402 ]
+```
+
+## Test the full setup
+
 1- Upload data to Orthanc. (default: http://localhost:8042)
 
 2- Browse data in Orthanc web server.
