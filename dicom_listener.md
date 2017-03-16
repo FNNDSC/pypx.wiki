@@ -162,20 +162,20 @@ See details on the offical website: [http://www.orthanc-server.com/](http://www.
 ```
 
 - Orthanc: host,  Dicom listener: host.
-- - **IP**: "localhost"
-- - **PORT**: 10402
+  - **IP**: "localhost"
+  - **PORT**: 10402
 
 - Orthanc:  host, Dicom listener: dock
-- - **IP**: "localhost"
-- - **PORT**: 10402
+  - **IP**: "localhost"
+  - **PORT**: 10402
 
 - Orthanc:  dock, Dicom listener: dock
-- - **IP**: <dock ip> ("172.18.0.1" or something similar)
-- - **PORT**: 10402
+  - **IP**: <dock ip> ("172.18.0.1" or something similar)
+  - **PORT**: 10402
 
 - Orthanc:  dock, Dicom listener: host
-- - **IP**: <host ip> ("192.168.0.10" or something similar)
-- - **PORT**: 10402
+  - **IP**: <host ip> ("192.168.0.10" or something similar)
+  - **PORT**: 10402
 
 The following entry tells Orthanc to accept connection from "calling aet" (aet) CHIPS, and if "CHIPS" requires data to be moved (`px-move`), the data will be pushed to `IP:PORT`.
 
