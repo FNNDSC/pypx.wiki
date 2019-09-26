@@ -1,4 +1,7 @@
 # Dicom listener
+
+WARNING: These instructions are somewhat deprecated. The current suggested installation is to use the docker container ``fnndsc/pypx`` which contains the necessary infrastructure already configured.
+
 - [Dicom listener](#dicom-listener)
   * [DICOM Listener setup](#dicom-listener-setup)
     + [ubuntu](#ubuntu)
