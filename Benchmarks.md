@@ -3,6 +3,16 @@ Benchmarking the performance of
 - one `px-repack` process per DICOM file
 - one `px-repack` process for the entire series (batch mode)
 
+## Summary
+
+The performance improvements vary wildly, depending on the amount of data and also machine specs.
+Nonetheless, it's always dramatically more efficient to call `px-repack` one per series instead of once per instances.
+You can expect gains of
+
+- 5 times faster
+- 57 times less CPU time
+- 2.4 times less memory usage
+
 ## Hyperfine Command
 
 ```
