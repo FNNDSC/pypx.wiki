@@ -18,7 +18,7 @@ You can expect gains of
 ```
 hyperfine --runs 3 --prepare 'rm -rf /tmp/dicom' \
 'fd --type f --exec px-repack --xcrdir {//} --xcrfile {/} --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data \; . data' \
-'px-repack --xcrdir data/anonymized_20230714_184245695 --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data'
+'px-repack --xcrdir data --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data'
 ```
 
 ## Hyperfine Results
@@ -28,12 +28,12 @@ Benchmark 1: fd --type f --exec px-repack --xcrdir {//} --xcrfile {/} --verbosit
   Time (mean ± σ):     11.221 s ±  0.103 s    [User: 137.516 s, System: 64.497 s]
   Range (min … max):   11.123 s … 11.328 s    3 runs
 
-Benchmark 2: px-repack --xcrdir data/anonymized_20230714_184245695 --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data
+Benchmark 2: px-repack --xcrdir data --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data
   Time (mean ± σ):      2.237 s ±  0.018 s    [User: 2.289 s, System: 1.268 s]
   Range (min … max):    2.221 s …  2.256 s    3 runs
 
 Summary
-  px-repack --xcrdir data/anonymized_20230714_184245695 --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data ran
+  px-repack --xcrdir data --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data ran
     5.02 ± 0.06 times faster than fd --type f --exec px-repack --xcrdir {//} --xcrfile {/} --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data \; . data
 ```
 
@@ -64,7 +64,7 @@ Summary
         Page size (bytes): 4096
         Exit status: 0
 
-        Command being timed: "px-repack --xcrdir data/anonymized_20230714_184245695 --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data"
+        Command being timed: "px-repack --xcrdir data --parseAllFilesWithSubStr , --verbosity 0 --logdir /tmp/dicom/log --datadir /tmp/dicom/data"
         User time (seconds): 2.39
         System time (seconds): 1.20
         Percent of CPU this job got: 158%
