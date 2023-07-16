@@ -88,3 +88,7 @@ Summary
         Page size (bytes): 4096
         Exit status: 0
 ```
+
+## px-recount
+
+Maximum RSS for a typical run of `px-recount` is about 3520KB. In a typical run, it reads DICOM tags and does a Redis transaction. The memory usage is less than half of what it takes to do literally nothing in Python 3.11.3: `/usr/bin/time -v python -c ''` reports max RSS to be 9440KB.
